@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>House Price Prediction</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0c3fc, #8ec5fc, #fbc2eb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .main-card {
+            width: 100%;
+            max-width: 700px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 50px rgba(80, 50, 150, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .brand h1 {
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(90deg, #6a11cb, #2575fc, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            margin: 8px 0 22px;
+        }
+
+        .badge {
+            width: fit-content;
+            margin: 0 auto 25px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ede9fe, #dbeafe);
+            color: #6d28d9;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .form-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 22px;
+            text-align: center;
+            color: #1e293b;
+        }
+
+        .form-title span {
+            color: #e11d8a;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #6d28d9;
+            margin: 25px 0 15px;
+            padding-bottom: 9px;
+            border-bottom: 2px solid #e9d5ff;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 18px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 2px solid #dbeafe;
+            border-radius: 12px;
+            background: #f8faff;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: #1e293b;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus, select:focus {
+            border-color: #8b5cf6;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
+        }
+
+        .predict-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(120deg, #6a11cb, #2575fc, #e11d8a);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(106, 17, 203, 0.25);
+        }
+
+        .prediction {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 14px;
+            background: linear-gradient(120deg, #6a11cb, #2575fc, #06b6d4, #e11d8a);
+            color: white;
+            text-align: center;
+        }
+
+        .prediction-label {
+            font-size: 11px;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+        }
+
+        .prediction-value {
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .note {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 550px) {
+
+            .main-card {
+                padding: 30px 20px;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .brand h1 {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="main-card">
+
+        <div class="brand">
+            <h1>House Price Predictor</h1>
+        </div>
+
+        <div class="tagline">
+            Machine Learning • Multiple Linear Regression
+        </div>
+
+        <div class="badge">
+            ML Prediction System
+        </div>
+
+        <div class="form-title">
+            Enter Property Details to
+            <span>Predict House Price</span>
+        </div>
+
+        <form action="/predict" method="post">
+
+            <!-- PROPERTY INFORMATION -->
+
+            <div class="section-title">
+                01. Property Information
+            </div>
+
+            <div class="input-grid">
+
+                <div class="input-group">
+                    <label>Bedrooms</label>
+                    <input type="number" name="bedrooms"
+                        placeholder="Number of bedrooms"
+                        min="0" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Bathrooms</label>
+                    <input type="number" name="bathrooms"
+                        placeholder="Number of bathrooms"
+                        min="0" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Living Area (Sqft)</label>
+                    <input type="number" name="sqft_living"
+                        placeholder="Enter living area"
+                        min="0" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Lot Area (Sqft)</label>
+                    <input type="number" name="sqft_lot"
+                        placeholder="Enter lot area"
+                        min="0" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Number of Floors</label>
+                    <input type="number" name="floors"
+                        placeholder="Enter floors"
+                        min="0" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Waterfront Property</label>
+                    <select name="waterfront" required>
+                        <option value="" disabled selected>Select option</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- PROPERTY CONDITION -->
+
+            <div class="section-title">
+                02. Property Condition
+            </div>
+
+            <div class="input-grid">
+
+                <div class="input-group">
+                    <label>Property View</label>
+                    <select name="view" required>
+                        <option value="" disabled selected>Select view rating</option>
+                        <option value="0">0 - No View</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4 - Best View</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Property Condition</label>
+                    <select name="condition" required>
+                        <option value="" disabled selected>Select condition</option>
+                        <option value="1">1 - Poor</option>
+                        <option value="2">2</option>
+                        <option value="3">3 - Average</option>
+                        <option value="4">4</option>
+                        <option value="5">5 - Excellent</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Above Ground Area (Sqft)</label>
+                    <input type="number" name="sqft_above"
+                        placeholder="Above ground area"
+                        min="0" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Basement Area (Sqft)</label>
+                    <input type="number" name="sqft_basement"
+                        placeholder="Basement area"
+                        min="0" step="any" required>
+                </div>
+
+            </div>
+
+
+            <!-- CONSTRUCTION INFORMATION -->
+
+            <div class="section-title">
+                03. Construction Information
+            </div>
+
+            <div class="input-grid">
+
+                <div class="input-group">
+                    <label>Year Built</label>
+                    <input type="number" name="yr_built"
+                        placeholder="Example: 2005"
+                        min="1900" max="2014" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Year Renovated</label>
+                    <input type="number" name="yr_renovated"
+                        placeholder="Enter 0 if not renovated"
+                        min="0" max="2014" required>
+                    <div class="note">
+                        Enter 0 if the house was never renovated.
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- LOCATION INFORMATION -->
+
+            <div class="section-title">
+                04. Location Information
+            </div>
+
+            <div class="input-group">
+
+                <label>City</label>
+
+                <select name="city" required>
+
+                    <option value="" disabled selected>
+                        Select city
+                    </option>
+
+                    {% for city in cities %}
+                    <option value="{{ city }}">
+                        {{ city }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="predict-btn">
+                Predict House Price
+            </button>
+
+        </form>
+
+
+        {% if prediction_text %}
+
+        <div class="prediction">
+
+            <div class="prediction-label">
+                Predicted House Price
+            </div>
+
+            <div class="prediction-value">
+                {{ prediction_text }}
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="footer">
+            House Price Prediction • Machine Learning Regression Project
+        </div>
+
+    </div>
+
+</body>
+</html>
